@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>房颤中心建设项目</title>
+  <style>
+    :root {
+      --blue-950: #062862;
+      --blue-800: #0752ba;
+      --blue-650: #0869dc;
+      --blue-100: #eaf3ff;
+      --ink: #142033;
+      --muted: #69758a;
+      --line: #dce5f2;
+      --field: rgba(255, 255, 255, 0.92);
+      --accent: #16a37b;
+      --warm: #f08a4b;
+      --danger: #d8335b;
+      --shadow: 0 14px 36px rgba(12, 55, 118, 0.16);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--ink);
+      background: #eef4fb;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      letter-spacing: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .phone-shell {
+      width: min(100%, 430px);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.62), transparent 24%),
+        linear-gradient(150deg, #f7fbff 0%, #dfeafb 48%, #edf6f0 100%);
+      box-shadow: 0 0 0 1px rgba(9, 49, 109, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .wechat-bar {
+      min-height: 86px;
+      padding: 14px 18px 10px;
+      display: grid;
+      grid-template-columns: 38px 1fr 38px;
+      align-items: end;
+      background: rgba(248, 250, 253, 0.96);
+      border-bottom: 1px solid rgba(7, 48, 109, 0.08);
+    }
+
+    .wechat-close,
+    .wechat-more {
+      width: 34px;
+      height: 34px;
+      color: #121722;
+      background: transparent;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .wechat-title {
+      min-width: 0;
+      text-align: center;
+    }
+
+    .wechat-title strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .wechat-title span {
+      display: block;
+      margin-top: 3px;
+      color: #6c7788;
+      font-size: 12px;
+    }
+
+    .topbar {
+      height: 70px;
+      padding: 13px 18px;
+      display: grid;
+      grid-template-columns: 92px 1fr 92px;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(120deg, rgba(0, 46, 132, 0.96), rgba(0, 104, 221, 0.96)),
+        repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 255, 255, 0.08) 22px 23px);
+    }
+
+    .back-btn {
+      width: 82px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+      visibility: hidden;
+    }
+
+    .back-btn.is-visible {
+      visibility: visible;
+    }
+
+    .topbar-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .view {
+      display: none;
+      animation: liftIn 360ms ease both;
+    }
+
+    .view.is-active {
+      display: block;
+    }
+
+    .home-hero {
+      min-height: 228px;
+      padding: 26px 24px 24px;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(6, 40, 98, 0.08), rgba(6, 40, 98, 0.72)),
+        linear-gradient(135deg, #0c7ddc, #07357d 58%, #16a37b);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-hero::before {
+      content: "";
+      position: absolute;
+      inset: 22px -82px auto auto;
+      width: 230px;
+      height: 230px;
+      border: 30px solid rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+    }
+
+    .home-hero::after {
+      content: "";
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      width: 126px;
+      height: 74px;
+      border-radius: 999px 999px 16px 16px;
+      background:
+        linear-gradient(90deg, transparent 8px, rgba(255,255,255,.25) 8px 10px, transparent 10px 22px),
+        rgba(255, 255, 255, 0.14);
+      transform: rotate(-8deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      width: fit-content;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #dff8ff;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: 32px;
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    .hero-meta {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .countdown {
+      margin: -24px 18px 0;
+      padding: 14px 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 2;
+    }
+
+    .countdown-unit {
+      text-align: center;
+    }
+
+    .countdown-unit b {
+      display: grid;
+      place-items: center;
+      min-height: 42px;
+      border-radius: 6px;
+      color: #fff;
+      background: linear-gradient(180deg, var(--blue-650), var(--blue-950));
+      font-size: 20px;
+    }
+
+    .countdown-unit span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .card-grid {
+      padding: 22px 18px 34px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .entry-card {
+      min-height: 112px;
+      padding: 16px;
+      border-radius: var(--radius);
+      text-align: left;
+      color: #fff;
+      background: var(--blue-800);
+      box-shadow: 0 10px 24px rgba(7, 82, 186, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .entry-card::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      bottom: -20px;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .entry-card:nth-child(2) {
+      background: linear-gradient(135deg, #16a37b, #08795d);
+    }
+
+    .entry-card:nth-child(3) {
+      background: linear-gradient(135deg, #f08a4b, #b95122);
+    }
+
+    .entry-card:nth-child(4) {
+      background: linear-gradient(135deg, #0c6ee8, #053a95);
+    }
+
+    .entry-card small {
+      display: block;
+      opacity: 0.78;
+      font-size: 12px;
+    }
+
+    .entry-card strong {
+      display: block;
+      margin-top: 11px;
+      font-size: 21px;
+      line-height: 1.2;
+    }
+
+    .entry-card span {
+      display: block;
+      margin-top: 12px;
+      opacity: 0.86;
+      font-size: 12px;
+    }
+
+    .page-body {
+      padding: 0 18px 34px;
+    }
+
+    .section-title {
+      margin: 0;
+      padding: 26px 0 8px;
+      text-align: center;
+      color: var(--blue-950);
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .section-subtitle {
+      margin: 0 0 26px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-item,
+    .article-item {
+      padding: 16px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 22px rgba(22, 53, 96, 0.08);
+    }
+
+    .list-item time,
+    .article-item time {
+      color: var(--blue-650);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .list-item h3,
+    .article-item h3 {
+      margin: 8px 0 6px;
+      font-size: 17px;
+      line-height: 1.45;
+    }
+
+    .list-item p,
+    .article-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .auth-strip {
+      margin: 18px 0 18px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 8px 20px rgba(12, 55, 118, 0.1);
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue-650), var(--accent));
+      font-weight: 800;
+    }
+
+    .auth-strip strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .auth-strip span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mini-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--blue-650);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .form {
+      display: grid;
+      gap: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin: 0 0 9px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .field em {
+      color: var(--danger);
+      font-style: normal;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      height: 56px;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      outline: none;
+      background: var(--field);
+      color: var(--ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 18px rgba(13, 44, 91, 0.08);
+      transition: border 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--blue-650);
+      box-shadow: 0 0 0 3px rgba(8, 105, 220, 0.12), 0 8px 18px rgba(13, 44, 91, 0.08);
+    }
+
+    .code-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: 12px;
+    }
+
+    .code-btn {
+      height: 56px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: linear-gradient(180deg, var(--blue-650), var(--blue-950));
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(7, 82, 186, 0.18);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue-650);
+    }
+
+    .check-row a {
+      color: var(--blue-800);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 58px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: linear-gradient(180deg, #0878ee, #024db9);
+      font-size: 19px;
+      font-weight: 900;
+      box-shadow: 0 12px 24px rgba(7, 82, 186, 0.22);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      width: min(330px, calc(100% - 40px));
+      padding: 13px 16px;
+      border-radius: var(--radius);
+      color: #fff;
+      background: rgba(9, 28, 58, 0.92);
+      text-align: center;
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 20;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes liftIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 360px) {
+      .topbar {
+        grid-template-columns: 82px 1fr 82px;
+        padding-inline: 12px;
+      }
+
+      .back-btn {
+        width: 74px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .card-grid {
+        padding-inline: 14px;
+        gap: 10px;
+      }
+
+      .entry-card {
+        padding: 13px;
+      }
+
+      .entry-card strong {
+        font-size: 18px;
+      }
+
+      .code-row {
+        grid-template-columns: minmax(0, 1fr) 112px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-shell">
+    <header class="wechat-bar">
+      <button class="wechat-close" type="button" aria-label="关闭">×</button>
+      <div class="wechat-title">
+        <strong id="browserTitle">房颤中心建设项目</strong>
+        <span>conferences.medicaltelescope.cn</span>
+      </div>
+      <button class="wechat-more" type="button" aria-label="更多">···</button>
+    </header>
+
+    <nav class="topbar">
+      <button class="back-btn" id="backBtn" type="button">← 返回</button>
+      <div class="topbar-title" id="topTitle">会议首页</div>
+      <span></span>
+    </nav>
+
+    <section class="view is-active" id="homeView" data-title="会议首页">
+      <div class="home-hero">
+        <div class="hero-content">
+          <div class="tag">Academic Meeting Microsite</div>
+          <h1>房颤中心<br />建设项目</h1>
+          <p class="hero-meta">2026年7月18日 · 上海<br />规范化诊疗、中心建设与多学科协作</p>
+        </div>
+      </div>
+
+      <div class="countdown" aria-label="会议倒计时">
+        <div class="countdown-unit"><b id="days">00</b><span>天</span></div>
+        <div class="countdown-unit"><b id="hours">00</b><span>时</span></div>
+        <div class="countdown-unit"><b id="minutes">00</b><span>分</span></div>
+        <div class="countdown-unit"><b id="seconds">00</b><span>秒</span></div>
+      </div>
+
+      <div class="card-grid">
+        <button class="entry-card" type="button" data-route="schedule">
+          <small>Schedule</small>
+          <strong>学术日程</strong>
+          <span>查看会议议程</span>
+        </button>
+        <button class="entry-card" type="button" data-external="https://www.alltuu.com/">
+          <small>Live Album</small>
+          <strong>图片直播</strong>
+          <span>跳转第三方平台</span>
+        </button>
+        <button class="entry-card" type="button" data-route="invite">
+          <small>Invitation</small>
+          <strong>会议邀请</strong>
+          <span>查看邀请信息</span>
+        </button>
+        <button class="entry-card" type="button" data-route="report">
+          <small>Reports</small>
+          <strong>会议报道</strong>
+          <span>授权并完善信息</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="view" id="scheduleView" data-title="学术日程">
+      <div class="page-body">
+        <h2 class="section-title">学术日程</h2>
+        <p class="section-subtitle">房颤中心建设项目专题会议</p>
+        <div class="list">
+          <article class="list-item">
+            <time>09:00 - 09:20</time>
+            <h3>开场致辞与项目介绍</h3>
+            <p>会议主席介绍中心建设背景、目标与本场议题安排。</p>
+          </article>
+          <article class="list-item">
+            <time>09:20 - 10:10</time>
+            <h3>房颤规范化诊疗路径建设</h3>
+            <p>围绕筛查、评估、抗凝管理与随访闭环展开交流。</p>
+          </article>
+          <article class="list-item">
+            <time>10:20 - 11:20</time>
+            <h3>多学科协作与中心运营实践</h3>
+            <p>分享心内科、影像、护理与信息化协同经验。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="inviteView" data-title="会议邀请">
+      <div class="page-body">
+        <h2 class="section-title">会议邀请</h2>
+        <p class="section-subtitle">诚邀您参加房颤中心建设项目专题会议</p>
+        <div class="list">
+          <article class="article-item">
+            <time>会议时间</time>
+            <h3>2026年7月18日 09:00</h3>
+            <p>会议将围绕房颤中心标准化建设、区域协作与病例管理展开。</p>
+          </article>
+          <article class="article-item">
+            <time>会议地点</time>
+            <h3>上海 · 医学会议中心</h3>
+            <p>现场参会与线上报道同步开放，具体参会信息以会务通知为准。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="reportView" data-title="信息完善">
+      <div class="page-body">
+        <h2 class="section-title">完善您的信息</h2>
+        <p class="section-subtitle">请填写以下信息完成注册，带<span style="color:var(--danger);font-weight:800;">*</span>的为必填项</p>
+
+        <div class="auth-strip">
+          <div class="avatar" id="avatar">微</div>
+          <div>
+            <strong id="authName">微信用户未授权</strong>
+            <span id="authOpenid">等待获取 openid</span>
+          </div>
+          <button class="mini-btn" id="mockAuthBtn" type="button">微信授权</button>
+        </div>
+
+        <form class="form" id="reportForm">
+          <div class="field">
+            <label for="name">姓名<em>*</em></label>
+            <input id="name" name="name" autocomplete="name" placeholder="请输入您的真实姓名" required />
+          </div>
+
+          <div class="field">
+            <label for="phone">手机号<em>*</em></label>
+            <input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="请输入您的手机号码" maxlength="11" required />
+          </div>
+
+          <div class="field">
+            <label for="code">验证码<em>*</em></label>
+            <div class="code-row">
+              <input id="code" name="code" inputmode="numeric" placeholder="请输入验证码" maxlength="6" required />
+              <button class="code-btn" id="codeBtn" type="button">获取验证码</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="hospital">医院<em>*</em></label>
+            <input id="hospital" name="hospital" placeholder="请输入您所在的医院" required />
+          </div>
+
+          <div class="field">
+            <label for="department">科室<em>*</em></label>
+            <input id="department" name="department" placeholder="请输入您所在的科室" required />
+          </div>
+
+          <label class="check-row">
+            <input id="agree" name="agree" type="checkbox" required />
+            <span>我已阅读并同意 <a href="#" id="termsLink">《相关条款》</a></span>
+          </label>
+
+          <button class="submit-btn" type="submit">提交注册</button>
+        </form>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const views = {
+      home: document.getElementById("homeView"),
+      schedule: document.getElementById("scheduleView"),
+      invite: document.getElementById("inviteView"),
+      report: document.getElementById("reportView")
+    };
+
+    const topTitle = document.getElementById("topTitle");
+    const browserTitle = document.getElementById("browserTitle");
+    const backBtn = document.getElementById("backBtn");
+    const toast = document.getElementById("toast");
+    let currentRoute = "home";
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("is-visible"), 2100);
+    }
+
+    function navigate(route, options = {}) {
+      currentRoute = route;
+      Object.entries(views).forEach(([key, view]) => {
+        view.classList.toggle("is-active", key === route);
+      });
+      const title = views[route].dataset.title || "会议首页";
+      topTitle.textContent = title;
+      browserTitle.textContent = route === "report" ? "信息完善 - 学术传递 MTD SYS" : "房颤中心建设项目";
+      backBtn.classList.toggle("is-visible", route !== "home");
+      if (!options.skipHash) {
+        history.replaceState(null, "", route === "home" ? location.pathname : "#" + route);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-route]").forEach((button) => {
+      button.addEventListener("click", () => navigate(button.dataset.route));
+    });
+
+    document.querySelectorAll("[data-external]").forEach((button) => {
+      button.addEventListener("click", () => {
+        window.open(button.dataset.external, "_blank");
+      });
+    });
+
+    backBtn.addEventListener("click", () => navigate("home"));
+
+    const initialRoute = location.hash.replace("#", "");
+    if (views[initialRoute]) {
+      navigate(initialRoute, { skipHash: true });
+    }
+
+    const meetingTime = new Date("2026-07-18T09:00:00+08:00").getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, meetingTime - Date.now());
+      const day = Math.floor(diff / 86400000);
+      const hour = Math.floor((diff % 86400000) / 3600000);
+      const minute = Math.floor((diff % 3600000) / 60000);
+      const second = Math.floor((diff % 60000) / 1000);
+      document.getElementById("days").textContent = String(day).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hour).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minute).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(second).padStart(2, "0");
+    }
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    document.getElementById("mockAuthBtn").addEventListener("click", () => {
+      const openid = "openid_demo_" + Math.random().toString(16).slice(2, 10);
+      document.getElementById("avatar").textContent = "王";
+      document.getElementById("authName").textContent = "微信用户 王医生";
+      document.getElementById("authOpenid").textContent = openid;
+      showToast("已模拟获取微信授权信息");
+    });
+
+    const codeBtn = document.getElementById("codeBtn");
+    codeBtn.addEventListener("click", () => {
+      const phone = document.getElementById("phone").value.trim();
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        showToast("请先填写正确的手机号");
+        return;
+      }
+      let remain = 60;
+      codeBtn.disabled = true;
+      codeBtn.textContent = remain + "秒后重发";
+      const timer = window.setInterval(() => {
+        remain -= 1;
+        codeBtn.textContent = remain + "秒后重发";
+        if (remain <= 0) {
+          window.clearInterval(timer);
+          codeBtn.disabled = false;
+          codeBtn.textContent = "获取验证码";
+        }
+      }, 1000);
+      showToast("演示验证码：123456");
+    });
+
+    document.getElementById("termsLink").addEventListener("click", (event) => {
+      event.preventDefault();
+      showToast("条款页可在正式版接入");
+    });
+
+    document.getElementById("reportForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const phone = document.getElementById("phone").value.trim();
+      const code = document.getElementById("code").value.trim();
+      if (!/^1[3-9]\d{9}$/.test(phone)) {
+        showToast("手机号格式不正确");
+        return;
+      }
+      if (code !== "123456") {
+        showToast("请输入演示验证码 123456");
+        return;
+      }
+      if (!document.getElementById("agree").checked) {
+        showToast("请先同意相关条款");
+        return;
+      }
+      showToast("注册信息已提交");
+      event.currentTarget.reset();
+    });
+
+    // 正式接入微信时，把 mockAuthBtn 的逻辑替换为：
+    // 1. 跳转 https://open.weixin.qq.com/connect/oauth2/authorize
+    // 2. 后端 callback 用 code 换 access_token 和 openid
+    // 3. 后端返回当前用户资料并写入业务表
+  </script>
+</body>
+</html>
